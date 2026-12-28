@@ -79,7 +79,7 @@ jobs:
           unpinned=$(grep -rE --include='*.yml' --include='*.yaml' \
             "^[[:space:]]+uses:" .github/workflows/ | \
             grep -v "@[0-9a-f]\{40\}" | \
-            grep -v "uses: \./\|uses: docker://\|uses: hyperpolymath/standards/" || true)
+            grep -v "uses: \./\|uses: docker://\|uses: metadatastician/standards/" || true)
           if [ -n "$unpinned" ]; then
             echo "NOTE: refs resolved via .github/workflows/actions.lock rather than inline SHA pins:"
             echo "$unpinned"
